@@ -35,8 +35,8 @@ def set_refresh_cookie(response: Response, token: str):
         key="refresh_token",
         value=token,
         httponly=True,
-        secure=settings.cookie_secure,
-        samesite="lax",
+        secure=settings.COOKIE_SECURE,
+        samesite=settings.COOKIE_SAMESITE,
         max_age=settings.refresh_token_expire_days * 24 * 60 * 60,
         path="/api/v1/auth",
     )    
@@ -46,8 +46,8 @@ def set_access_cookie(response: Response, access_token: str):
     key="access_token",
     value=access_token,
     httponly=True,
-    secure=settings.cookie_secure,
-    samesite="lax",
+    secure=settings.COOKIE_SECURE,
+    samesite=settings.COOKIE_SAMESITE,
     max_age=settings.access_token_expire_minutes * 60,
     path="/",
     )    
@@ -60,16 +60,16 @@ def clear_auth_cookies(response: Response):
         key="access_token",
         path="/",
         httponly=True,
-        secure=settings.cookie_secure,
-        samesite=settings.cookie_samesite,
+        secure=settings.COOKIE_SECURE,
+        samesite=settings.COOKIE_SAMESITE,
     )
 
     response.delete_cookie(
         key="refresh_token",
         path="/api/v1/auth",
         httponly=True,
-        secure=settings.cookie_secure,
-        samesite="lax",
+        secure=settings.COOKIE_SECURE,
+        samesite=settings.COOKIE_SAMESITE,
     )
 
 
