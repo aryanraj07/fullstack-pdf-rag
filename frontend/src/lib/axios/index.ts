@@ -7,7 +7,7 @@ export const axiosInstance = axios.create({
   timeout: 30000,
   headers: {
     Accept: "application/json",
-    "Content-Type": "application/json",
+    // "Content-Type": "application/json",
   },
 });
 export const publicAxios = axios.create({
@@ -16,6 +16,6 @@ export const publicAxios = axios.create({
   timeout: 30000,
   headers: {
     Accept: "application/json",
-    "Content-Type": "application/json",
+    // "Content-Type": "application/json",
   },
 });
