@@ -11,6 +11,15 @@ from app.agents.production_agent import ProductionAgent
 load_dotenv()
 
 LANGGRAPH_DATABASE_URL = os.getenv("LANGGRAPH_DATABASE_URL")
+FRONTEND_URL = os.getenv(
+    "FRONTEND_URL",
+    "http://localhost:3000"
+).strip().rstrip("/")
+
+ALLOWED_ORIGINS = list({
+    "http://localhost:3000",
+    FRONTEND_URL
+})
 @asynccontextmanager
 async def lifespan(app: FastAPI):
 
@@ -46,9 +55,7 @@ app = FastAPI(
 # Allow your Next.js development server
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000"
-    ],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]
