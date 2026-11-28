@@ -1,8 +1,6 @@
 from fastapi import Response
 
 from app.core.config import settings
-
-
 def set_auth_cookies(
     response: Response,
     access_token: str,
@@ -12,8 +10,8 @@ def set_auth_cookies(
         key=settings.ACCESS_TOKEN_COOKIE_NAME,
         value=access_token,
         httponly=True,
-        secure=settings.COOKIE_SECURE,
-        samesite=settings.COOKIE_SAMESITE,
+        secure=settings.cookie_secure,
+        samesite=settings.cookie_samesite,
         max_age=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
         path="/",
     )
@@ -22,8 +20,8 @@ def set_auth_cookies(
         key=settings.REFRESH_TOKEN_COOKIE_NAME,
         value=refresh_token,
         httponly=True,
-        secure=settings.COOKIE_SECURE,
-        samesite=settings.COOKIE_SAMESITE,
+        secure=settings.cookie_secure,
+        samesite=settings.cookie_samesite,
         max_age=settings.REFRESH_TOKEN_EXPIRE_DAYS * 24 * 60 * 60,
         path="/api/v1/auth",
     )
