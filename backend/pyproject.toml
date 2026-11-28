@@ -28,6 +28,7 @@ dependencies = [
     "pymupdf>=2.1",
     "pytesseract>=0.3.13",
     "python-multipart>=0.0.34",
+    "rich>=15.0.0",
     "sqlalchemy>=2.1.8",
     "uvicorn>=0.54.0",
 ]
