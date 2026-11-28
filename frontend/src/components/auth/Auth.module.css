@@ -1,0 +1,370 @@
+/* Header */
+
+.header {
+  height: 72px;
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #e8edf2;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.headerInner {
+  max-width: 1200px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #152b43;
+  text-decoration: none;
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+}
+
+.logoIcon {
+  width: 34px;
+  height: 34px;
+  background: #315efb;
+  color: white;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.logoAccent {
+  color: #315efb;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.navLink {
+  color: #66758a;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 550;
+}
+
+.navLink:hover {
+  color: #315efb;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.loginButton,
+.registerButton,
+.logoutButton {
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 9px;
+  padding: 11px 18px;
+}
+
+.loginButton {
+  color: #334155;
+  background: transparent;
+}
+
+.registerButton,
+.submitButton {
+  background: #315efb;
+  color: white;
+}
+
+.registerButton:hover,
+.submitButton:hover {
+  background: #244bd4;
+}
+
+.logoutButton {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #e7edff;
+  color: #315efb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.userName {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.headerSkeleton {
+  width: 110px;
+  height: 36px;
+  border-radius: 8px;
+  background: #f1f5f9;
+}
+
+/* Modal */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.2);
+  animation: modalEnter 0.2s ease-out;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.closeButton {
+  position: absolute;
+  top: 15px;
+  right: 17px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 25px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.closeButton:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.modalContent {
+  padding: 36px 34px 28px;
+}
+
+.modalBrand {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.modalTitle {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 750;
+  color: #172b46;
+  letter-spacing: -0.7px;
+  margin: 0;
+}
+
+.modalDescription {
+  text-align: center;
+  color: #8290a3;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 10px 0 28px;
+}
+
+/* Forms */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formGroup label {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.formGroup input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 46px;
+  padding: 0 13px;
+  border: 1px solid #dce3ed;
+  border-radius: 9px;
+  outline: none;
+  background: #ffffff;
+  color: #172b46;
+  font-size: 14px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.formGroup input::placeholder {
+  color: #a6b0bf;
+}
+
+.formGroup input:focus {
+  border-color: #315efb;
+  box-shadow: 0 0 0 3px rgba(49, 94, 251, 0.1);
+}
+
+.passwordWrapper {
+  position: relative;
+}
+
+.passwordWrapper input {
+  padding-right: 65px;
+}
+
+.passwordToggle {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #315efb;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.submitButton {
+  height: 47px;
+  border: none;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 2px;
+  transition: background 0.2s;
+}
+
+.submitButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.errorMessage {
+  padding: 11px 13px;
+  color: #b42318;
+  background: #fef3f2;
+  border: 1px solid #fecdca;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.switchText {
+  margin: 2px 0 0;
+  text-align: center;
+  color: #7b8798;
+  font-size: 13px;
+}
+
+.switchText button {
+  border: none;
+  background: transparent;
+  color: #315efb;
+  font-size: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modalFooter {
+  margin-top: 27px;
+  padding-top: 18px;
+  border-top: 1px solid #edf0f4;
+  text-align: center;
+  color: #94a0b0;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.modalFooter a {
+  color: #64748b;
+  text-decoration: none;
+}
+
+.modalFooter a:hover {
+  color: #315efb;
+}
+
+/* Responsive */
+
+@media (max-width: 640px) {
+  .headerInner {
+    padding: 0 16px;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .userName {
+    display: none;
+  }
+
+  .modalContent {
+    padding: 32px 22px 24px;
+  }
+
+  .modalTitle {
+    font-size: 23px;
+  }
+}
