@@ -10,6 +10,7 @@ requires-python = ">=3.14"
 dependencies = [
     "alembic>=1.20.1",
     "asyncpg>=0.32.0",
+    "boto3>=1.44.13",
     "email-validator>=2.4.0",
     "fastapi>=0.162.4",
     "langchain-community>=0.4.2",
@@ -26,6 +27,7 @@ dependencies = [
     "pyjwt>=2.15.1",
     "pymupdf>=2.1",
     "pytesseract>=0.3.13",
+    "python-multipart>=0.0.34",
     "sqlalchemy>=2.1.8",
     "uvicorn>=0.54.0",
 ]
