@@ -10,6 +10,7 @@ from fastapi import (
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.database import get_db
+from app.core.auth_cookie import set_auth_cookies,clear_auth_cookies
 from app.schemas.auth import (
     RegisterRequest,
     LoginRequest,
@@ -18,60 +19,14 @@ from app.schemas.auth import (
     MessageResponse,
 )
 from app.services.auth_service import AuthService, AuthError
-from app.config import get_settings
+from app.config import settings
 
-settings = get_settings()
+
 from app.dependencies.auth import get_current_user
 from app.db.models.user import User
 
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
-
-
-
-def set_refresh_cookie(response: Response, token: str):
-
-    response.set_cookie(
-        key="refresh_token",
-        value=token,
-        httponly=True,
-        secure=settings.COOKIE_SECURE,
-        samesite=settings.COOKIE_SAMESITE,
-        max_age=settings.refresh_token_expire_days * 24 * 60 * 60,
-        path="/api/v1/auth",
-    )    
-def set_access_cookie(response: Response, access_token: str):
-
-    response.set_cookie(
-    key="access_token",
-    value=access_token,
-    httponly=True,
-    secure=settings.COOKIE_SECURE,
-    samesite=settings.COOKIE_SAMESITE,
-    max_age=settings.access_token_expire_minutes * 60,
-    path="/",
-    )    
-    
-
-
-
-def clear_auth_cookies(response: Response):
-    response.delete_cookie(
-        key="access_token",
-        path="/",
-        httponly=True,
-        secure=settings.COOKIE_SECURE,
-        samesite=settings.COOKIE_SAMESITE,
-    )
-
-    response.delete_cookie(
-        key="refresh_token",
-        path="/api/v1/auth",
-        httponly=True,
-        secure=settings.COOKIE_SECURE,
-        samesite=settings.COOKIE_SAMESITE,
-    )
-
 
 @router.post("/register", response_model=AuthResponse, status_code=201)
 async def register(
@@ -89,10 +44,7 @@ async def register(
         )
 
 
-        set_access_cookie(response, access_token)
-        set_refresh_cookie(response, refresh_token)
-
-
+        set_auth_cookies(response,access_token,refresh_token)
         return AuthResponse(
             user=user
         )
@@ -118,8 +70,7 @@ async def login(
             password=data.password,
         )
 
-        set_access_cookie(response, access_token)
-        set_refresh_cookie(response, refresh_token)
+        set_auth_cookies(response,access_token,refresh_token)
 
         return AuthResponse(
             user=user
@@ -152,8 +103,7 @@ async def refresh(
             await AuthService.refresh(db, refresh_token)
         )
 
-        set_access_cookie(response, access_token)
-        set_refresh_cookie(response, new_refresh_token)
+        set_auth_cookies(response,access_token,refresh_token)
 
         return AuthResponse(user=user)
             

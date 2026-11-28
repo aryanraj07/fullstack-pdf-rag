@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     langchain_tracing_v2:bool=True
     langchain_api_key:str=""
     langchain_project:str="production-api"
+    access_token_cookie_name: str = "access_token"
+    refresh_token_cookie_name: str = "refresh_token"
     # Application
     app_env: Literal["development", "production"] = "development"
     log_level:str="INFO"
@@ -51,3 +53,4 @@ class Settings(BaseSettings):
 def get_settings()->Settings:
         """ Cached settings instance - loaded once, reused everywhere"""
         return Settings()
+settings = get_settings()
