@@ -1,8 +1,8 @@
 import { axiosInstance } from "@/lib/axios";
 
 import type {
+  ChatMessage,
   Conversation,
-  PaginatedMessages,
   CreateConversationPayload,
   SendMessagePayload,
   SendMessageResponse,
@@ -49,20 +49,25 @@ export const conversationService = {
   },
 
   // GET paginated conversation messages.
-  getMessages: async ({
+  async getMessages({
     conversationId,
-    cursor,
+    limit = 50,
+    offset = 0,
+    signal,
   }: {
     conversationId: string;
-    cursor: string | null;
-  }): Promise<PaginatedMessages> => {
-    const response = await axiosInstance.get<PaginatedMessages>(
+    limit?: number;
+    offset?: number;
+    signal?: AbortSignal;
+  }): Promise<ChatMessage[]> {
+    const response = await axiosInstance.get<ChatMessage[]>(
       `/conversations/${conversationId}/messages`,
       {
         params: {
-          limit: 50,
-          before: cursor ?? undefined,
+          limit,
+          offset,
         },
+        signal,
       },
     );
 

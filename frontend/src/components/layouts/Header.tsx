@@ -119,9 +119,9 @@ export default function Header() {
           </div>
         </div>
       </header>
-
       <AuthModal
         isOpen={authOpen}
+        onSwitch={setAuthMode}
         initialMode={authMode}
         onClose={() => setAuthOpen(false)}
       />

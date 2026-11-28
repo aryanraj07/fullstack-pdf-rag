@@ -7,6 +7,11 @@ import type { ChatMessage } from "@/types/conversation";
 interface MessageBubbleProps {
   message: ChatMessage;
 }
+export interface MessageSource {
+  source: string;
+  page_number: number | string;
+  document_id?: string;
+}
 
 export default function MessageBubble({ message }: MessageBubbleProps) {
   const isUser = message.role === "user";
@@ -58,15 +63,26 @@ export default function MessageBubble({ message }: MessageBubbleProps) {
             <p className="mb-2 text-xs font-medium text-slate-500">Sources</p>
 
             <div className="flex flex-wrap gap-2">
-              {message.sources.map((source, index) => (
-                <span
-                  key={`${source.source}-${source.page_number}-${index}`}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-blue-100 bg-blue-50 px-2.5 py-1 text-xs text-blue-700"
-                >
-                  <FileText size={12} />
-                  Page {source.page_number}
-                </span>
-              ))}
+              {message.sources.map((source, index) => {
+                const pageNumber = source.page_number;
+
+                if (
+                  typeof pageNumber !== "number" &&
+                  typeof pageNumber !== "string"
+                ) {
+                  return null;
+                }
+
+                return (
+                  <span
+                    key={`${pageNumber}-${index}`}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-blue-100 bg-blue-50 px-2.5 py-1 text-xs text-blue-700"
+                  >
+                    <FileText size={12} />
+                    Page {pageNumber}
+                  </span>
+                );
+              })}
             </div>
           </div>
         )}

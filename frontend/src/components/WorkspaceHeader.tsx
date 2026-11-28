@@ -71,11 +71,11 @@ export default function WorkspaceHeader() {
 
         <div className="flex items-center gap-2">
           <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-sm font-semibold text-blue-600">
-            {user?.name?.charAt(0).toUpperCase() || "U"}
+            {user?.full_name?.charAt(0).toUpperCase() || "U"}
           </div>
 
           <span className="hidden max-w-32 truncate text-sm font-medium text-slate-700 lg:block">
-            {user?.name || "User"}
+            {user?.full_name || "User"}
           </span>
         </div>
       </div>
