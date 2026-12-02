@@ -1,7 +1,7 @@
 [project]
 name = "formatted-pdf-rag"
 version = "0.1.0"
-description = "Add your description here"
+description = "FastAPI backend for document-scoped PDF question answering"
 readme = "README.md"
 authors = [
     { name = "aryanraj07", email = "aryanraj010010@gmail.com" }
@@ -13,6 +13,8 @@ dependencies = [
     "boto3>=1.44.13",
     "email-validator>=2.4.0",
     "fastapi>=0.162.4",
+    "langchain-anthropic>=1.7.13",
+    "langchain-aws>=1.10.0",
     "langchain-community>=0.4.2",
     "langchain-core>=1.7.7",
     "langchain-openai>=1.7.4",
@@ -20,8 +22,8 @@ dependencies = [
     "langgraph>=1.2.20",
     "langgraph-checkpoint-postgres>=3.2.1",
     "pillow>=13.0.0",
-    "psycopg-pool>=3.3.3",
     "psycopg[binary]>=3.3.8",
+    "psycopg-pool>=3.3.3",
     "pwdlib[argon2]>=0.4.2",
     "pydantic-settings>=2.16.2",
     "pyjwt>=2.15.1",
@@ -39,3 +41,18 @@ formatted-pdf-rag = "formatted_pdf_rag:main"
 [build-system]
 requires = ["uv_build>=0.13.0,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra"
